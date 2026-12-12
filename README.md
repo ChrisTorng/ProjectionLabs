@@ -1,6 +1,6 @@
 # ProjectionLabs
 
-十二個一般 Web 投影效果實驗室，集中收錄既有的效果組合、CSS 圖鑑、音樂動態與詩歌手繪成品，以及三個分項效果工作台。以同一段文字比較不同風格，從安靜的微動態，到華麗的光影、聲音反應與逐筆繪畫。
+十三個一般 Web 投影效果實驗室，集中收錄既有的效果組合、CSS 圖鑑、音樂動態與詩歌手繪成品，以及三個分項效果工作台。以同一段文字比較不同風格，從安靜的微動態，到華麗的光影、聲音反應與逐筆繪畫。
 
 **網站入口：[christorng.idv.tw/ProjectionLabs/](https://christorng.idv.tw/ProjectionLabs/)**
 
@@ -10,6 +10,7 @@
 
 | 實驗室 | 線上入口 | 原始碼入口 | 簡介 |
 | --- | --- | --- | --- |
+| 連續動畫簡報 | [開啟](https://christorng.idv.tw/ProjectionLabs/continuous-story-slides/) | [continuous-story-slides/](continuous-story-slides/) | 六幕共享物件的敘事時間軸、一般切頁對照、可編輯文字與單檔離線匯出。 |
 | 動態編排與轉場 | [開啟](https://christorng.idv.tw/ProjectionLabs/kinetic-slides/) | [kinetic-slides/](kinetic-slides/) | 60 種動態編排與轉場案例。 |
 | 連續 3D 世界換場 | [開啟](https://christorng.idv.tw/ProjectionLabs/interactive-worlds/) | [interactive-worlds/](interactive-worlds/) | 四種連續 3D 場景、五頁歌詞與事件、環形轉場、反向與自動循環、離線 HTML 匯出。 |
 | 動態效果組合室 | [開啟](https://christorng.idv.tw/ProjectionLabs/composer/) | [composer/](composer/) | 移植原有 Motion Composer：七個獨立圖層、65 種非空效果、10 組預設、四種頁面排列／接力模式；三頁可編輯內容與完整播放器 HTML 匯出。 |
@@ -22,7 +23,7 @@
 | 投影片轉場 | [開啟](https://christorng.idv.tw/ProjectionLabs/transitions/) | [transitions/](transitions/) | 24 種效果：淡化、推移、遮罩揭露、立體翻頁與彈性換頁；以兩張投影片展示真正的前後交接。 |
 | 動態背景 | [開啟](https://christorng.idv.tw/ProjectionLabs/backgrounds/) | [backgrounds/](backgrounds/) | 24 種效果：柔光、色彩流動、幾何圖樣與抽象舞台；文字保留在前景。 |
 
-共 **12 個已列於首頁的獨立子目錄頁面**。上面四個入口來自既有成品，下面三個分項工作台另提供 **96 種效果**。不同實驗室的技法有重疊，各頁的數量代表該頁可選效果，不將它們相加宣稱為不重複的效果總數。
+共 **13 個已列於首頁的獨立子目錄頁面**。上面四個入口來自既有成品，下面三個分項工作台另提供 **96 種效果**。不同實驗室的技法有重疊，各頁的數量代表該頁可選效果，不將它們相加宣稱為不重複的效果總數。
 
 ## 既有成品的移植範圍
 
@@ -245,3 +246,8 @@ Dialogue: 0,0:00:00.00,0:00:03.38,Default,,0,0,0,,{\kf25}祢{\kf25}的{\k50}{\kf
 [線上入口](https://christorng.idv.tw/ProjectionLabs/interactive-worlds/) · [協作指南](interactive-worlds/AGENTS.md) · [靈感來源](https://www.breakingchange.blog/p/fewer-slides-more-dragons)
 
 以同一組五頁歌詞比較聚落關卡、行星航行、山谷旅程及幾何立體舞台。原生 Canvas 透視投影、3D 幾何與深度排序；角色及鏡頭沿封閉 Catmull–Rom 曲線移動，第五站返回第一站不重設。支援反向與多站跳轉、五種事件、可調轉場及停留、自動循環、16:9 全螢幕、自訂歌詞與離線 HTML 匯出，無外部依賴。
+
+
+## 連續動畫簡報實驗室（2026-12-12）
+
+入口：[連續動畫簡報](https://christorng.idv.tw/ProjectionLabs/continuous-story-slides/) · 靈感：[The Last Boring Slide](https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah)。原創六幕數學示意，使用 SVG 幾何與 HTML 文字，以同一組視覺物件連續變化說明方向偏差、距離放大與回饋校準。不同於動態編排實驗室的單項效果，以及 3D 世界換場的場景漫遊，本頁比較「連續敘事」與一般切頁。可拖曳時間軸、反向、播放、全螢幕、編輯文字、匯出離線 HTML；不依賴網路或外部套件。遵循減少動態偏好，預設不自動播放。數學示例為原創，不是原 Artifact 的重製或完整摘要。

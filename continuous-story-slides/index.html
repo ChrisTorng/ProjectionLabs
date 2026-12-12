@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>連續動畫簡報實驗室 · ProjectionLabs</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1421;--panel:#142235;--ink:#e9f2f8;--muted:#a6bacb;--accent:#7be4ce}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}a{color:var(--accent)}button,input,select{font:inherit}button,select{color:var(--ink);background:var(--panel);border:1px solid #40556d;border-radius:7px;padding:.55em .8em;cursor:pointer}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}header,main{max-width:1200px;margin:auto;padding:12px 18px}header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header h1{font-size:clamp(17px,2.5vw,24px);margin:0}header a{font-size:13px}main{padding-top:0}.stage{position:relative;aspect-ratio:16/9;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 55% 55%,#1a354a,#0b1422 75%);border:1px solid #40556d;border-radius:12px;container-type:inline-size}.stage svg{width:100%;height:100%;display:block}.stage .title{position:absolute;top:6%;left:6%;right:6%;margin:0;font-size:clamp(14px,4.8cqw,54px);line-height:1.15;letter-spacing:-.03em}.stage .caption{position:absolute;bottom:6%;left:6%;right:6%;font-size:clamp(11px,2.5cqw,28px);line-height:1.4;margin:0;color:#d2e2ed}.stage .eyebrow{position:absolute;right:6%;top:3%;font:600 clamp(9px,1.4cqw,15px) system-ui;letter-spacing:.08em;color:#a5bed1}.stage text{font-family:system-ui,sans-serif;font-size:23px;fill:#d2e2ed}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}.controls .spacer{flex:1}.timeline{width:100%;accent-color:var(--accent);display:block;min-height:25px}.chapters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.chapters button{padding:.6em .3em;font-size:13px;white-space:normal}.chapter-current{font-size:13px;color:var(--muted);margin:8px 0}details{background:#111e30;border:1px solid #2c4057;border-radius:8px;padding:10px 14px;margin-top:14px}summary{cursor:pointer}label{display:block;color:var(--muted);margin:8px 0}label input[type=text]{width:100%;display:block;background:#091323;color:var(--ink);border:1px solid #40556d;border-radius:5px;padding:8px}label select{margin-left:8px}.notes{font-size:13px;color:var(--muted)}.player:fullscreen,.player.full{background:#0b1422;padding:10px;display:flex;flex-direction:column;justify-content:center;max-width:none}.player:fullscreen .stage,.player.full .stage{width:min(100%,calc((100dvh - 125px)*16/9));margin:0 auto}.player.full{position:fixed;inset:0;z-index:100}.player:fullscreen .chapters,.player.full .chapters{display:none}.player:fullscreen .chapter-current,.player.full .chapter-current{margin:2px 0}.player:fullscreen .controls,.player.full .controls{justify-content:center}.player:fullscreen .spacer,.player.full .spacer{display:none}@media(max-width:600px){header,main{padding:8px 10px}.chapters{grid-template-columns:repeat(3,minmax(0,1fr))}.controls{gap:5px}.controls button,.controls select{padding:6px 8px;font-size:13px}.stage{border-radius:7px}.controls .spacer{display:none}}
+</style>
+</head><body>
+<header><a href="../">← ProjectionLabs</a><h1>連續動畫簡報實驗室</h1></header>
+<main>
+<div class="player" id="player">
+<section class="stage" id="stage" aria-label="動畫簡報舞台">
+<div class="eyebrow" id="eyebrow"></div><h2 class="title" id="title"></h2>
+<svg viewBox="0 0 960 540" role="img" aria-labelledby="graphicTitle">
+<title id="graphicTitle">以連續幾何變化展示方向偏差</title>
+<defs><linearGradient id="trail" x1="0" x2="1"><stop stop-color="#7be4ce" stop-opacity=".15"/><stop offset="1" stop-color="#7be4ce"/></linearGradient><pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#86a9be" stroke-opacity=".085"/></pattern></defs>
+<rect x="0" y="0" width="960" height="540" fill="url(#grid)"/>
+<g id="rays" stroke-linecap="round"><path id="area" fill="#f7b778" fill-opacity=".1" stroke="none"/><line id="reference" stroke="#7be4ce" stroke-width="4"/><line id="drift" stroke="#f7b778" stroke-width="4"/><line id="gap" stroke="#f7b778" stroke-width="2" stroke-dasharray="7 7"/><path id="correction" fill="none" stroke="#a8bfff" stroke-width="3" stroke-dasharray="8 7"/></g>
+<g id="dots"></g><g id="labels"><text id="gapText" text-anchor="middle"></text><text id="pathText"></text></g>
+</svg>
+<p class="caption" id="caption"></p>
+</section>
+<div class="controls" aria-label="播放控制">
+<button id="prev">上一幕</button><button id="play" aria-pressed="false">播放</button><button id="next">下一幕</button><button id="restart">重播</button>
+<span class="spacer"></span><label style="margin:0">模式 <select id="mode" aria-label="呈現模式"><option value="continuous">連續動畫</option><option value="static">一般切頁</option></select></label><button id="fullscreen">全螢幕</button>
+</div>
+<input id="timeline" class="timeline" type="range" min="0" max="5" step=".001" value="0" aria-label="敘事時間軸">
+<p class="chapter-current" id="status" aria-live="polite"></p><div class="chapters" id="chapters" aria-label="章節"></div>
+</div>
+<details><summary>修改文字、速度與匯出</summary>
+<label>本幕標題<input id="editTitle" type="text" maxlength="70"></label>
+<label>本幕說明<input id="editCaption" type="text" maxlength="180"></label>
+<label>轉場速度<select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+<button id="reset">還原文字</button> <button id="export">下載離線 HTML</button>
+<p class="notes">方向偏差是數學示意，不是特定科技發展的量化預測。六幕共享同一組 SVG 物件；文字仍是 HTML，可選取、翻譯、複製。可比較有無連續動畫時的理解差異。靈感：The Last Boring Slide 的連續敘事觀念，圖形與示例為本實驗室原創。</p></details>
+<p class="notes">← / → 換幕 · 空白鍵播放／暫停 · F 全螢幕 · 拖曳時間軸可連續倒轉。使用者主動播放才開始動畫；系統減少動態偏好預設使用一般切頁。</p>
+</main>
+<script id="saved" type="application/json">null</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const base=[
+ {name:'起點',title:'一個起點，兩個可能的方向。',caption:'同一個出發點，細微選擇就能改變之後的路徑。'},
+ {name:'分岔',title:'最初的差別，很小。',caption:'兩條路徑的夾角不大，短距離內也不容易察覺。'},
+ {name:'放大',title:'距離越長，差距越大。',caption:'固定角度的偏差會隨行進距離增加，並不是突然發生。'},
+ {name:'觀察',title:'把看不見的差距量出來。',caption:'保持同一參考線，直接比較兩個終點。'},
+ {name:'校準',title:'提早發現，仍然可以調整。',caption:'在較短的距離內回饋與修正方向，避免持續擴大偏差。'},
+ {name:'收束',title:'方向與速度，同樣重要。',caption:'讓變化本身說明觀念：不是為了換頁而動畫，而是讓觀眾看懂因果。'}
+];
+let copy=base.map(x=>({...x}));try{const data=JSON.parse($('saved').textContent);if(Array.isArray(data)&&data.length===base.length)copy=base.map((x,i)=>({...x,title:typeof data[i].title==='string'?data[i].title.slice(0,70):x.title,caption:typeof data[i].caption==='string'?data[i].caption.slice(0,180):x.caption}));}catch{}
+const layouts=[
+ {origin:[170,290],end:[170,290],other:[170,290],ray:0,split:0,gap:0,correct:0,count:1},
+ {origin:[170,290],end:[390,290],other:[390,264],ray:1,split:1,gap:0,correct:0,count:3},
+ {origin:[170,290],end:[795,290],other:[795,215],ray:1,split:1,gap:0,correct:0,count:10},
+ {origin:[170,290],end:[795,290],other:[795,215],ray:1,split:1,gap:1,correct:0,count:10},
+ {origin:[170,290],end:[795,290],other:[795,215],ray:1,split:.55,gap:.5,correct:1,count:10},
+ {origin:[170,290],end:[795,290],other:[795,290],ray:1,split:.05,gap:0,correct:1,count:10}
+];
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const mix=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t*t*(3-2*t);
+const point=(a,b,t)=>a.map((x,i)=>mix(x,b[i],t));
+const ns='http://www.w3.org/2000/svg';
+const group=$('dots');group.replaceChildren();
+const dots=Array.from({length:20},(_,i)=>{const e=document.createElementNS(ns,'circle');e.setAttribute('fill',i<10?'#7be4ce':'#f7b778');group.append(e);return e;});
+function attr(el,values){for(const [k,v] of Object.entries(values))el.setAttribute(k,String(v))}
+function line(el,a,b,opacity){attr(el,{x1:a[0],y1:a[1],x2:b[0],y2:b[1],opacity})}
+let p=0,target=0,from=0,start=0,travel=false,playing=false,holdUntil=0,raf=0,shown=-1;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+$('mode').value=reduced.matches?'static':'continuous';
+function showText(i){
+ if(shown===i)return;shown=i;
+ $('title').textContent=copy[i].title;$('caption').textContent=copy[i].caption;
+ $('eyebrow').textContent=String(i+1).padStart(2,'0')+' / 06';
+ $('status').textContent='第 '+(i+1)+' 幕 · '+copy[i].name;
+ $('editTitle').value=copy[i].title;$('editCaption').value=copy[i].caption;
+ [...$('chapters').children].forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));if(i===j)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+}
+function render(value){
+ p=clamp(value,0,layouts.length-1);
+ const i=Math.floor(p),j=Math.min(i+1,5),f=ease(p-i),a=layouts[i],b=layouts[j],lerp=k=>mix(a[k],b[k],f);
+ const origin=point(a.origin,b.origin,f),end=point(a.end,b.end,f),other=point(a.other,b.other,f);
+ line($('reference'),origin,end,lerp('ray'));
+ line($('drift'),origin,other,lerp('split'));
+ line($('gap'),end,other,lerp('gap'));
+ attr($('area'),{d:'M'+origin.join(' ')+'L'+end.join(' ')+'L'+other.join(' ')+'Z',opacity:lerp('gap')});
+ const middle=point(origin,other,.32),mid2=point(origin,end,.58);
+ attr($('correction'),{d:'M'+origin.join(' ')+'L'+middle.join(' ')+'Q'+mid2.join(' ')+' '+end.join(' '),opacity:lerp('correct')});
+ dots.forEach((el,k)=>{const idx=k%10,side=k>=10,progress=idx/9;
+ const pos=point(origin,side?other:end,progress);
+ attr(el,{cx:pos[0],cy:pos[1],r:idx===0?9:5,opacity:(side?lerp('split'):1)*clamp(lerp('count')-idx,0,1)*(side&&idx===0?0:1)})});
+ attr($('gapText'),{x:end[0]-48,y:(end[1]+other[1])/2-12,opacity:lerp('gap')});$('gapText').textContent='差距';
+ attr($('pathText'),{x:mid2[0]-45,y:mid2[1]+38,opacity:lerp('correct')});$('pathText').textContent='修正路徑';
+ showText(Math.round(p));$('timeline').value=String(p);
+ $('prev').disabled=p<.001&&!travel;$('next').disabled=p>4.999&&!travel;
+}
+function schedule(){if(!raf)raf=requestAnimationFrame(tick)}
+function go(value,now=performance.now()){
+ target=clamp(value,0,5);from=p;start=now;
+ if($('mode').value==='static'||Math.abs(target-p)<.001){travel=false;render(target);holdUntil=now+1800;return}
+ travel=true;schedule()
+}
+function tick(now){
+ raf=0;
+ if(travel){const duration=Math.max(250,1050*Math.abs(target-from))/Number($('speed').value);
+ const f=clamp((now-start)/duration,0,1);render(mix(from,target,f));
+ if(f>=1){travel=false;render(target);holdUntil=now+1800/Number($('speed').value)}}
+ if(playing&&!travel&&now>=holdUntil){if(p>=4.999)setPlaying(false);else go(Math.min(5,Math.floor(p+.001)+1),now)}
+ if(travel||playing)schedule()
+}
+function setPlaying(v){playing=v;$('play').textContent=v?'暫停':'播放';$('play').setAttribute('aria-pressed',String(v));if(v){if(p>=4.999){travel=false;render(0)}holdUntil=performance.now();schedule()}}
+function manual(v){setPlaying(false);go(v)}
+$('prev').onclick=()=>manual(Math.max(0,Math.ceil(p-.001)-1));
+$('next').onclick=()=>manual(Math.min(5,Math.floor(p+.001)+1));
+$('play').onclick=()=>{if(playing){setPlaying(false);travel=false;target=p;render(p)}else setPlaying(true)};
+$('restart').onclick=()=>{travel=false;render(0);setPlaying(true)};
+$('timeline').oninput=e=>{setPlaying(false);travel=false;render(Number(e.target.value));target=p};
+$('mode').onchange=()=>{if($('mode').value==='static'&&travel){travel=false;render(target);holdUntil=performance.now()+1800}};
+base.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+' · '+x.name;b.onclick=()=>manual(i);$('chapters').append(b)});
+$('editTitle').oninput=e=>{copy[shown].title=e.target.value;$('title').textContent=e.target.value};
+$('editCaption').oninput=e=>{copy[shown].caption=e.target.value;$('caption').textContent=e.target.value};
+$('reset').onclick=()=>{copy=base.map(x=>({...x}));shown=-1;render(p)};
+async function toggleFullscreen(){const el=$('player');if(document.fullscreenElement){await document.exitFullscreen();return}if(el.classList.contains('full')){el.classList.remove('full');return}try{if(!el.requestFullscreen)throw Error();await el.requestFullscreen()}catch{el.classList.add('full')}}
+$('fullscreen').onclick=toggleFullscreen;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('player').classList.remove('full');return}if(/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}else if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}else if(e.code==='Space'){e.preventDefault();$('play').click()}else if(e.key.toLowerCase()==='f')void toggleFullscreen()});
+$('export').onclick=()=>{const clone=document.documentElement.cloneNode(true);clone.querySelector('#saved').textContent=JSON.stringify(copy).replace(/</g,'\\u003c');clone.querySelector('#chapters').replaceChildren();clone.querySelector('#dots').replaceChildren();clone.querySelector('#player').classList.remove('full');const blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='continuous-story-slides.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+render(0);
+</script></body></html>
