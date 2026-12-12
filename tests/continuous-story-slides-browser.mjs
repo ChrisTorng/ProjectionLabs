@@ -25,7 +25,7 @@ try{
  assert.equal(await page.locator('#title').innerText(),'自訂敘事');
  const downloadPromise=page.waitForEvent('download');await page.locator('#export').click();
  const download=await downloadPromise;const html=await readFile(await download.path(),'utf8');
- const offline=await browser.newPage();await offline.setOffline(true);await offline.setContent(html);
+ const offline=await browser.newPage();await offline.context().setOffline(true);await offline.setContent(html);
  await offline.locator('#chapters button').nth(1).click();
  await offline.waitForFunction(()=>document.querySelector('#title').textContent==='自訂敘事');
  assert.equal(await offline.locator('#dots circle').count(),20);
