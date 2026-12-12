@@ -1,4 +1,5 @@
 export const labs = [
+  { id: 'continuous-story-slides', title: '連續動畫簡報', subtitle: '六幕共享物件、敘事時間軸與一般切頁對照', color: '#7be4ce', description: '以連續幾何變化說明因果，支援文字編輯、反向與單檔離線匯出。' },
   { id: 'lyrics', title: '歌詞文字效果', subtitle: '從輕柔呼吸，到霓虹、逐字波浪與故障字體', color: '#76e4df', icon: 'Aa', module: 'lyrics.js', description: '比較整句與逐字動畫、文字材質、遮罩揭露及立體變形，直接套用自己的歌詞。' },
   { id: 'lyrics-beat-sync', title: '逐字節拍同步', subtitle: '精準逐字字幕、節拍跳球與風格組合', color: '#84f0da', icon: '♪', description: '28 種獨立可疊加效果、11 組預設、長音逐拍拋物線跳球。' },
   { id: 'transitions', title: '投影片轉場效果', subtitle: '淡入、推進、百葉窗、翻頁與空間切換', color: '#ffc078', icon: '▱', module: 'transitions.js', description: '以相鄰投影片實際切換，觀察進場與退場如何搭配。適合歌詞、簡報與投影畫面。' },
