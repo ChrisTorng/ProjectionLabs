@@ -114,7 +114,7 @@ function setPlaying(v){playing=v;$('play').textContent=v?'暫停':'播放';$('pl
 function manual(v){setPlaying(false);go(v)}
 $('prev').onclick=()=>manual(Math.max(0,Math.ceil(p-.001)-1));
 $('next').onclick=()=>manual(Math.min(5,Math.floor(p+.001)+1));
-$('play').onclick=()=>setPlaying(!playing);
+$('play').onclick=()=>{if(playing){setPlaying(false);travel=false;target=p;render(p)}else setPlaying(true)};
 $('restart').onclick=()=>{travel=false;render(0);setPlaying(true)};
 $('timeline').oninput=e=>{setPlaying(false);travel=false;render(Number(e.target.value));target=p};
 $('mode').onchange=()=>{if($('mode').value==='static'&&travel){travel=false;render(target);holdUntil=performance.now()+1800}};
@@ -124,7 +124,7 @@ $('editCaption').oninput=e=>{copy[shown].caption=e.target.value;$('caption').tex
 $('reset').onclick=()=>{copy=base.map(x=>({...x}));shown=-1;render(p)};
 async function toggleFullscreen(){const el=$('player');if(document.fullscreenElement){await document.exitFullscreen();return}if(el.classList.contains('full')){el.classList.remove('full');return}try{if(!el.requestFullscreen)throw Error();await el.requestFullscreen()}catch{el.classList.add('full')}}
 $('fullscreen').onclick=toggleFullscreen;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('player').classList.remove('full');return}if(/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}else if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}else if(e.code==='Space'){e.preventDefault();setPlaying(!playing)}else if(e.key.toLowerCase()==='f')void toggleFullscreen()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('player').classList.remove('full');return}if(/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();$('next').click()}else if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}else if(e.code==='Space'){e.preventDefault();$('play').click()}else if(e.key.toLowerCase()==='f')void toggleFullscreen()});
 $('export').onclick=()=>{const clone=document.documentElement.cloneNode(true);clone.querySelector('#saved').textContent=JSON.stringify(copy).replace(/</g,'\\u003c');clone.querySelector('#chapters').replaceChildren();clone.querySelector('#dots').replaceChildren();clone.querySelector('#player').classList.remove('full');const blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='continuous-story-slides.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 render(0);
 </script></body></html>
