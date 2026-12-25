@@ -1,5 +1,7 @@
 # ProjectionLabs
 
+![Project preview](docs/project-preview.webp)
+
 瀏覽器內的投影效果實驗室：歌詞、背景、換場、音樂動態與互動式 3D。可在一致的文字／舞台上比較不同技法。
 
 [網站入口](https://christorng.idv.tw/ProjectionLabs/)
